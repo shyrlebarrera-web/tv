@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Shyrle Elaine · Citas de hoy</title>
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#0B0610;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+  .msg{position:fixed;inset:0;display:grid;place-items:center;color:#F7EEF4;font:28px system-ui,sans-serif;text-align:center;padding:40px}
+</style>
+</head>
+<body>
+<div class="msg" id="msg">Cargando…</div>
+<script>
+  // Tablero de la TV. La clave privada NO está en este código: va en el link de la TV, después del #.
+  var URL_APP = 'https://script.google.com/macros/s/AKfycbw10gjH3pxLfX0UsVsCyHsevtVuFs5Fx2AoqJmxriaioN4UzQoQDggGUvpywjNAyoA/exec';
+  var clave = (location.hash || '').replace(/^#/, '').trim();
+  if (!clave) {
+    document.getElementById('msg').textContent = 'Falta la clave del tablero en el link.';
+  } else {
+    var f = document.createElement('iframe');
+    f.title = 'Citas de hoy';
+    f.src = URL_APP + '?tablero=' + encodeURIComponent(clave);
+    document.body.appendChild(f);
+  }
+</script>
+</body>
+</html>
